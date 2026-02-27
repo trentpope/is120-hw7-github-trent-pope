@@ -1,0 +1,447 @@
+/* Mobile First */
+
+/* Use only one of these at a time. these are both per your approach,
+whether it be mobile or desktop first. */
+
+/* min width means going up, max-width means going down */
+
+/* Desktop First */
+
+/* btw, vw and vh should only be used once in the body for example */
+
+/* =================
+  Defaults
+  ================== */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* =================
+  End of defaults
+  ================== */
+
+/* =================
+  Variables
+  ================== */
+
+:root {
+  --font-primary: "Michroma";
+  --font-secondary: Arial, Helvetica, sans-serif;
+}
+
+/* =================
+  End of variables
+  ================== */
+
+/* logo that doesn't scroll */
+.logo-non-sticky {
+  max-width: 4rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* nav bar */
+.nav {
+  width: 100%;
+  background-color: black;
+  display: table;
+  table-layout: fixed;
+  position: relative;
+  overflow: hidden;
+}
+
+/* nav gradient */
+.nav::before,
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  pointer-events: none;
+}
+
+/* nav hover effect */
+.nav::before {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0)
+  );
+}
+
+.nav::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+}
+
+/* nav bar links */
+.nav a {
+  display: table-cell;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  width: auto;
+  margin: 0;
+  padding: 12px 0;
+  font-size: clamp(12px, 2.5vw, 16px);
+  font-family: var(--font-primary);
+}
+
+.nav a:hover {
+  background-color: #222;
+}
+
+/* sticky logo */
+.logo-sticky {
+  display: block;
+  margin-left: auto;
+  margin-right: 5vw;
+  max-width: 4rem;
+  position: sticky;
+  top: 48px;
+  z-index: 150;
+  max-width: 30vw;
+}
+
+main img {
+  max-width: 50vw;
+  margin-top: 25px;
+  display: block;
+}
+
+.home-img {
+  position: relative;
+  display: block;
+  width: 50vw;
+  text-decoration: none;
+  margin-left: 20px;
+  margin-right: 0;
+}
+
+.home-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(211, 211, 211, 0);
+  transition: background 0.25s ease;
+}
+
+.home-img-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #111;
+  font-weight: bold;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 0.25s ease;
+  font-size: 2rem;
+  font-family: var(--font-primary);
+}
+
+/* when you hover */
+.home-img:hover::after {
+  background: rgba(211, 211, 211, 0.606);
+}
+
+.home-img:hover .home-img-text {
+  opacity: 1;
+}
+
+footer {
+  background-color: black;
+}
+
+.home-quote,
+.home-quote-name {
+  margin-left: 2rem;
+  max-width: 50vw;
+}
+
+.home-quote {
+  font-family: var(--font-secondary);
+  font-weight: 200;
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  font-style: italic;
+}
+
+.home-quote-name {
+  font-family: var(--font-primary);
+}
+
+.about-quote {
+  font-family: var(--font-secondary);
+  font-style: italic;
+  font-weight: 200;
+  font-size: clamp(2rem, 2.2vw, 1.2rem);
+  padding: 50px;
+}
+
+.about-quote-name {
+  font-family: var(--font-primary);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.about-h1 {
+  font-family: var(--font-primary);
+  margin-left: 20px;
+}
+
+.about-txt {
+  font-family: var(--font-secondary);
+  text-align: left;
+  font-size: clamp(2rem, 2.2vw, 1.2rem);
+  margin: 30px;
+}
+
+.footer-txt {
+  color: white;
+  font-family: var(--font-primary);
+  padding: 2rem;
+}
+
+footer a {
+  text-decoration: none;
+  text-align: right;
+  display: block;
+  color: white;
+}
+
+/* PROJECT PAGE LAYOUT */
+.project-layout {
+  width: 90%;
+  margin: auto;
+}
+
+.project-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 24px;
+}
+
+.project-layout {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.project-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 24px;
+  margin-top: 50px;
+}
+
+.project-img,
+.project-text {
+  display: table-cell;
+  vertical-align: top;
+}
+
+.project-img {
+  width: 45%;
+  padding-right: 16px;
+}
+
+.project-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-text {
+  width: 55%;
+}
+
+.project-text h2 {
+  font-family: var(--font-primary);
+}
+
+.project-text p {
+  font-family: var(--font-secondary);
+  line-height: 2;
+}
+
+.project-video {
+  max-width: 40vw;
+}
+
+@media (max-width: 700px) {
+  .project-img,
+  .project-text {
+    display: block;
+    width: 100%;
+    padding-right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .project-img img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav a {
+  white-space: nowrap;
+  padding: 8px 12px;
+  font-size: clamp(12px, 2.2vw, 16px);
+}
+
+@media (max-width: 300px) {
+  .nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.ugh-text {
+  margin-top: 10px;
+}
+
+.project-card {
+  display: table;
+  width: calc(100% - 40px);
+  margin: 20px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 2px solid black;
+  border-radius: 10px;
+  background: white;
+}
+
+.card-text,
+.card-image {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.card-text {
+  width: 60%;
+  padding-right: 16px;
+}
+
+.card-image {
+  width: 40%;
+  text-align: right;
+}
+
+.card-image img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  display: inline-block;
+}
+
+.card-text h2 {
+  font-family: var(--font-primary);
+}
+
+.card-text p {
+  font-family: var(--font-secondary);
+}
